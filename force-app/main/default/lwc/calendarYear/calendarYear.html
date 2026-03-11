@@ -1,32 +1,34 @@
 <template>
-    <ul class="year"><!-- three rows -->
-        <template for:each={monthsBlocks} for:item="monthsBlock">
-            <li key={monthsBlock.id}>
-                <ul class="months-block"><!-- four months -->
-                    <template for:each={monthsBlock.months} for:item="month">
-                        <li key={month.id}>
-                            <h3>{month.label}</h3>
-                            <ul class="month">
-                                <template for:each={month.weeks} for:item="week">
-                                    <li key={week.id}>
-                                        <ul class="week">
-                                            <template for:each={week.days} for:item="day">
-                                                <li key={day.id}>
-                                                    <c-calendar-year-day
-                                                        day={day}
-                                                        ondayclick={handleDayClick}
-                                                        onpartclick={handlePartClick}
-                                                    ></c-calendar-year-day>
-                                                </li>
-                                            </template><!-- day  -->
-                                        </ul>
-                                    </li>
-                                </template><!-- week -->
-                            </ul>
-                        </li>
-                    </template><!-- month -->
-                </ul>
-            </li>
-        </template><!-- monthsBlock-->
-    </ul>
+  <ul class="year" role="grid">
+    <!-- three rows -->
+    <template for:each={monthsBlocks} for:item="monthsBlock">
+      <li key={monthsBlock.id}>
+        <ul class="months-block">
+          <!-- four months -->
+          <template for:each={monthsBlock.months} for:item="month">
+            <li key={month.id}>
+              <h3>{month.label}</h3>
+              <ul class="month">
+                <template for:each={month.weeks} for:item="week">
+                  <li key={week.id}>
+                    <ul class="week" role="row">
+                      <template for:each={week.days} for:item="day">
+                        <li key={day.id}>
+                          <c-calendar-year-day
+                            day={day}
+                            ondayclick={handleDayClick}
+                            onpartclick={handlePartClick}
+                          ></c-calendar-year-day>
+                        </li> </template
+                      ><!-- day  -->
+                    </ul>
+                  </li> </template
+                ><!-- week -->
+              </ul>
+            </li> </template
+          ><!-- month -->
+        </ul>
+      </li> </template
+    ><!-- monthsBlock-->
+  </ul>
 </template>

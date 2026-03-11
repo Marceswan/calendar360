@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Calendar_Previous</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Calendar Previous Button</shortDescription>
+        <value>previous</value>
+    </labels>
+    <labels>
+        <fullName>Calendar_Next</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Calendar Next Button</shortDescription>
+        <value>next</value>
+    </labels>
+    <labels>
+        <fullName>Calendar_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Calendar Card Title</shortDescription>
+        <value>Calendar</value>
+    </labels>
+    <labels>
+        <fullName>Calendar_Day</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Calendar Day View Label</shortDescription>
+        <value>Day</value>
+    </labels>
+    <labels>
+        <fullName>Calendar_Week</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Calendar Week View Label</shortDescription>
+        <value>Week</value>
+    </labels>
+    <labels>
+        <fullName>Calendar_Month</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Calendar Month View Label</shortDescription>
+        <value>Month</value>
+    </labels>
+    <labels>
+        <fullName>Calendar_Year</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Calendar Year View Label</shortDescription>
+        <value>Year</value>
+    </labels>
+    <labels>
+        <fullName>Calendar_Today</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Calendar Today Button</shortDescription>
+        <value>Today</value>
+    </labels>
+    <labels>
+        <fullName>Calendar_Refresh</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Calendar Refresh Button</shortDescription>
+        <value>Update</value>
+    </labels>
+    <labels>
+        <fullName>Calendar_View</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Calendar View Menu</shortDescription>
+        <value>View</value>
+    </labels>
+</CustomLabels>
