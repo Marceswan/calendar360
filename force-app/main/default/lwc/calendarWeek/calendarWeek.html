@@ -1,0 +1,40 @@
+<template>
+
+    <div style="display:none; max-height: 0;" data-id={dataId}></div>
+
+    <!-- first column: either week number or minute-hour scale -->
+    <!-- the margin top is the margin between weekday names and the days (white space) -->
+    <div lwc:if={leftColumn} style="margin-top: 0.3rem;">
+        <div lwc:if={isMonth}>
+            <span style="font-size: 1.2rem;">{weekNumber}</span>
+        </div>
+        <div lwc:else>
+            <div style="height: 0.4rem;"></div>
+            <div>
+                <template for:each={hours} for:item="hour">
+                    <div key={hour.index} style="position: relative; text-align: right; height: 16px;" class="timer">
+                        <span class="slds-p-horizontal_small">{hour.hour}</span>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+    
+    <!-- day columns -->
+    <template for:each={days} for:item="day">
+        <c-calendar-day 
+            class={day.classes} 
+            configuration={configuration}
+            day={day} 
+            key={day.index} 
+            ondayclick={handleDayClick}
+            ondrop={handleOnDrop}
+            onpartclick={handlePartClick}
+            onpartdoubleclick={handlePartDoubleClick}
+            onpartshiftclick={handlePartShiftClick}
+            style={day.style}
+        >
+        </c-calendar-day>
+    </template>
+
+</template>
