@@ -1,13 +1,23 @@
 <template>
-  <template lwc:if={day.highlight}>
-    <a
-      href="javascript:void();"
-      class={classA}
+  <template lwc:if={hasHighlight}>
+    <span
+      class="year-day highlighted"
       onclick={handlePartClick}
       onkeydown={handleKeydown}
+      tabindex="0"
+      role="button"
       data-value={day.id}
-      >{day.label}</a
     >
+      {day.label}
+      <span class="dot-container">
+        <template for:each={colors} for:item="dot">
+          <span key={dot.key} class="color-dot" style={dot.style}></span>
+        </template>
+        <template lwc:if={hasOverflow}>
+          <span class="overflow-indicator">+</span>
+        </template>
+      </span>
+    </span>
   </template>
   <template lwc:else>
     <span

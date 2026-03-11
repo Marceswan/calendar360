@@ -221,6 +221,8 @@ export default class CalendarDay extends LightningElement {
       title2: dt.title2,
       toDateTime: dt.toDateTime,
       type: dt.type,
+      backgroundColor: dt.backgroundColor,
+      textColor: dt.textColor,
       width: dt.width
     };
   }

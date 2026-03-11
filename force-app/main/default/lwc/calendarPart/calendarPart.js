@@ -1,5 +1,5 @@
 import { LightningElement, api } from "lwc";
-import { getHeight } from "./calendarPartUtils";
+import { getHeight, getContrastColor } from "./calendarPartUtils";
 import calendarPart from "./calendarPart.html";
 import calendarPartScheduler from "./calendarPartScheduler.html";
 import FORM_FACTOR from "@salesforce/client/formFactor";
@@ -46,6 +46,12 @@ export default class CalendarPart extends LightningElement {
 
   @api
   type;
+
+  @api
+  backgroundColor;
+
+  @api
+  textColor;
 
   @api
   fontType;
@@ -109,8 +115,8 @@ export default class CalendarPart extends LightningElement {
 
     const main = this.configuration?.scheduler ? "slds-m-top_small" : "main";
 
-    // type is "one", "two"...
-    const typeClass = this.type;
+    // type is "one", "two"... — skip CSS class when dynamic color is provided
+    const typeClass = this.backgroundColor ? "" : this.type || "";
 
     let heightClass = this.hasFixedHeight ? "fixedHeight" : "";
 
@@ -122,8 +128,16 @@ export default class CalendarPart extends LightningElement {
       this.isMonth ||
       (this.isWeek && this.configuration.stackedWeek) ||
       (this.isDay && this.configuration?.stackedDay)
-    )
-      return "";
+    ) {
+      const bgStyle = this.backgroundColor
+        ? `background-color: ${this.backgroundColor};`
+        : "";
+      const resolvedTextColor =
+        this.textColor ||
+        (this.backgroundColor ? getContrastColor(this.backgroundColor) : "");
+      const textStyle = resolvedTextColor ? `color: ${resolvedTextColor};` : "";
+      return bgStyle + textStyle;
+    }
 
     let heightStyle = "";
     if (!this.hasFixedHeight) {
@@ -142,8 +156,22 @@ export default class CalendarPart extends LightningElement {
     const horizontalPositionStyle = `left: ${this.left}%;`;
     const widthStyle = `width: ${this.width}%;`;
 
+    // Dynamic color support
+    const bgStyle = this.backgroundColor
+      ? `background-color: ${this.backgroundColor};`
+      : "";
+    const resolvedTextColor =
+      this.textColor ||
+      (this.backgroundColor ? getContrastColor(this.backgroundColor) : "");
+    const textStyle = resolvedTextColor ? `color: ${resolvedTextColor};` : "";
+
     const result =
-      heightStyle + positionStyle + horizontalPositionStyle + widthStyle;
+      heightStyle +
+      positionStyle +
+      horizontalPositionStyle +
+      widthStyle +
+      bgStyle +
+      textStyle;
     return result;
   }
 

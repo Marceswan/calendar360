@@ -10,26 +10,6 @@ div.main {
   width: 90%;
 }
 
-div.one {
-  background-color: #cfebfe;
-}
-
-div.two {
-  background-color: goldenrod;
-}
-
-div.three {
-  background-color: greenyellow;
-}
-
-div.four {
-  background-color: pink;
-}
-
-div.five {
-  background-color: #53bed6;
-}
-
 div.stackedWeek,
 div.stackedDay {
   position: relative;

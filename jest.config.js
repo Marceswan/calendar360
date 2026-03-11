@@ -6,6 +6,8 @@ module.exports = {
   moduleNameMapper: {
     ...jestConfig.moduleNameMapper,
     "^@salesforce/label/c\\.(.+)$":
-      "<rootDir>/force-app/test/jest-mocks/labels/$1"
+      "<rootDir>/force-app/test/jest-mocks/labels/$1",
+    "^@salesforce/apex/CalendarColorController.getColorMap$":
+      "<rootDir>/force-app/test/jest-mocks/apex/CalendarColorController.getColorMap.js"
   }
 };

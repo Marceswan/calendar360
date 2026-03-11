@@ -1,4 +1,4 @@
-import { LightningElement, api, track } from "lwc";
+import { LightningElement, api, track, wire } from "lwc";
 import {
   getFirstDayOfWeek,
   getLastDayOfWeek,
@@ -23,6 +23,7 @@ import labelYear from "@salesforce/label/c.Calendar_Year";
 import labelToday from "@salesforce/label/c.Calendar_Today";
 import labelRefresh from "@salesforce/label/c.Calendar_Refresh";
 import labelView from "@salesforce/label/c.Calendar_View";
+import getColorMap from "@salesforce/apex/CalendarColorController.getColorMap";
 
 export default class Calendar extends LightningElement {
   LABEL_ALTERNATIVE_TEXT_PREVIOUS = labelPrevious;
@@ -61,6 +62,37 @@ export default class Calendar extends LightningElement {
   date = new Date();
   highlightedDays = [];
 
+  colorMap = {};
+
+  @wire(getColorMap)
+  wiredColorMap({ data, error }) {
+    if (data) {
+      this.colorMap = data;
+      // Re-populate if data was already set (wire may resolve after calendarData setter)
+      if (this.durations.length > 0) {
+        this.populate();
+      }
+    } else if (error) {
+      console.error("Error loading color map:", error);
+    }
+  }
+
+  resolveColor(duration) {
+    // 1. Try colorField lookup
+    if (this.configuration.colorField) {
+      const fieldValue = duration[this.configuration.colorField];
+      if (fieldValue && this.colorMap[fieldValue]) {
+        return this.colorMap[fieldValue];
+      }
+    }
+    // 2. Fall back to type lookup
+    if (duration.type && this.colorMap[duration.type]) {
+      return this.colorMap[duration.type];
+    }
+    // 3. No match
+    return null;
+  }
+
   get readOnly() {
     return this.configuration.readOnly;
   }
@@ -85,6 +117,15 @@ export default class Calendar extends LightningElement {
         return 0;
       });
     new CalendarOverlapCalculator(this.durations).arrange();
+
+    // Resolve colors from colorMap for each duration
+    this.durations.forEach((d) => {
+      const color = this.resolveColor(d);
+      if (color) {
+        d.backgroundColor = color.backgroundColor;
+        d.textColor = color.textColor;
+      }
+    });
 
     this.populate();
   }
@@ -160,7 +201,7 @@ export default class Calendar extends LightningElement {
       this.isDesktop &&
       ((this.configuration?.leftColumnMonth && this.isMonth) ||
         (this.configuration?.leftColumnWeek && this.isWeek));
-      // || (this.configuration?.leftColumnDay && this.isDay)
+    // || (this.configuration?.leftColumnDay && this.isDay)
     return result;
   }
 

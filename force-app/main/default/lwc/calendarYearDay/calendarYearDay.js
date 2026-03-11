@@ -5,33 +5,22 @@ export default class CalendarYearDay extends LightningElement {
   @api
   day;
 
-  get classA() {
-    if (!this.day.highlight) return null;
-    if (this.day.highlight.type.length === 1) {
-      if (this.day.highlight.type.includes("one")) return "highlighted-0";
-      if (this.day.highlight.type.includes("two")) return "highlighted-1";
-      if (this.day.highlight.type.includes("three")) return "highlighted-2";
-    } else if (this.day.highlight.type.length === 2) {
-      if (
-        this.day.highlight.type.includes("one") &&
-        this.day.highlight.type.includes("two")
-      )
-        return "highlighted-3";
-      if (
-        this.day.highlight.type.includes("one") &&
-        this.day.highlight.type.includes("three")
-      )
-        return "highlighted-4";
-      if (
-        this.day.highlight.type.includes("two") &&
-        this.day.highlight.type.includes("three")
-      )
-        return "highlighted-5";
-    } else if (this.day.highlight.type.length === 3) {
-      return "highlighted-6";
-    }
-    console.warn("Unexpected highlight type(s): ", this.day.highlight.type);
-    return null;
+  get colors() {
+    if (!this.day.highlight || !this.day.highlight.colors) return [];
+    // Limit to 4 visible dots
+    return this.day.highlight.colors.slice(0, 4).map((color, index) => ({
+      color,
+      key: `dot-${index}`,
+      style: `background-color: ${color};`
+    }));
+  }
+
+  get hasOverflow() {
+    return this.day.highlight?.colors?.length > 4;
+  }
+
+  get hasHighlight() {
+    return !!this.day.highlight;
   }
 
   // ----------------------------------------------------------------------------------------------------------------

@@ -1,35 +1,28 @@
-.highlighted-0 {
-    padding: 0.2rem;
-    background: yellow;
-    color: white;
+.year-day {
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.1rem;
 }
-.highlighted-1 {
-    padding: 0.2rem;
-    background: lime;
-    color: white;
+
+.dot-container {
+  display: flex;
+  gap: 1px;
+  justify-content: center;
+  margin-top: 1px;
+  height: 6px;
 }
-.highlighted-2 {
-    padding: 0.2rem;
-    background: aqua;
-    color: white;
+
+.color-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  display: inline-block;
 }
-.highlighted-3 {
-    padding: 0.2rem;
-    background: linear-gradient(lime, yellow);
-    color: white;
-}
-.highlighted-4 {
-    padding: 0.2rem;
-    background: linear-gradient(aqua, yellow);
-    color: white;
-}
-.highlighted-5 {
-    padding: 0.2rem;
-    background: linear-gradient(lime, aqua);
-    color: white;
-}
-.highlighted-6 {
-    padding: 0.2rem;
-    background: linear-gradient(yellow, lime, aqua);
-    color: white;
+
+.overflow-indicator {
+  font-size: 0.5rem;
+  line-height: 6px;
+  color: #666;
 }
